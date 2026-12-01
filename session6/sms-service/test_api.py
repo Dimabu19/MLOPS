@@ -12,10 +12,10 @@ def test_health():
 
 
 def test_valid_prediction():
-    response = client.post("/predict", json={"message": "Meeting at five"})
+    response = client.post("/predict", json={"message": "Meeting at five" })
     assert response.status_code == 200
     assert "label" in response.json()
-    assert response.json()["label"] in {"TODO"}, "Complete the allowed-label assertion"
+    assert response.json()["label"] in {"ham"}, "Complete the allowed-label assertion"
 
 
 def test_invalid_input():

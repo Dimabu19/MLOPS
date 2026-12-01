@@ -1,3 +1,0 @@
--r requirements-dev.txt
-evidently==0.7.23
-mlflow==3.5.1

@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 853.1999999999999 261.36" role="img">
-<title>architecture-1</title>
-<defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#196B24"/></marker></defs>
-<line x1="187.2" y1="34.92" x2="221.75999999999996" y2="34.92" stroke="#196B24" stroke-width="1.8" marker-end="url(#arrow)"/>
-<rect x="1.44" y="5.76" width="183.6" height="58.32000000000001" fill="#F1F7F2" stroke="#196B24"/>
-<text x="93.24" y="42.92" text-anchor="middle" font-family="Aptos,Arial,sans-serif" font-size="24" fill="#24292D">Reviewed files</text>
-<rect x="224.64000000000001" y="5.76" width="183.6" height="58.32000000000001" fill="#F1F7F2" stroke="#196B24"/>
-<text x="316.43999999999994" y="42.92" text-anchor="middle" font-family="Aptos,Arial,sans-serif" font-size="24" fill="#24292D">S3 versions</text>
-</svg>
