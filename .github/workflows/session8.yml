@@ -1,0 +1,59 @@
+name: Session 8 SMS releases
+on:
+  push:
+    paths: ['session8/app/**', 'session8/scripts/**', '.github/workflows/session8.yml']
+  pull_request:
+    paths: ['session8/app/**', 'session8/scripts/**', '.github/workflows/session8.yml']
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Approved bundle to publish to the classroom ECR
+        type: choice
+        required: true
+        options: [v1, v2]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        release: [v1, v2]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.10'
+      - run: python -m pip install -r session8/app/requirements-dev.txt
+      - env:
+          RELEASE: ${{ matrix.release }}
+        run: bash session8/scripts/check-image.sh "$RELEASE"
+
+  publish:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AWS_REGION: ${{ vars.S8_AWS_REGION }}
+      ECR_REPOSITORY_URL: ${{ vars.S8_ECR_URL }}
+      RELEASE: ${{ inputs.release }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.10'
+      - run: python -m pip install -r session8/app/requirements-dev.txt
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        with:
+          role-to-assume: ${{ vars.S8_PUBLISHER_ROLE }}
+          aws-region: ${{ vars.S8_AWS_REGION }}
+      - run: bash session8/scripts/publish-image.sh "$RELEASE"

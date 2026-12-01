@@ -1,0 +1,92 @@
+{
+  "repository": "Dimon7128/marcotech",
+  "workflow": "Session 6 Final Lab CI",
+  "source": "https://api.github.com/repos/Dimon7128/marcotech/actions/workflows/session6-final-lab-ci.yml/runs",
+  "retrieved_utc_date": "2026-11-30",
+  "runs": [
+    {
+      "run_number": 1,
+      "id": 45672154377,
+      "head_sha": "48a53bbb45548b4ec82e624ed5a531e70eaa9fe8",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-25T18:09:05Z",
+      "html_url": "https://github.com/Dimon7128/marcotech/actions/runs/45672154377",
+      "job_steps": [
+        {
+          "job": "check-and-build",
+          "steps": [
+            {
+              "name": "Check out repository",
+              "conclusion": "success"
+            },
+            {
+              "name": "Set up Python",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run API tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build Docker image",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run_number": 2,
+      "id": 45677335057,
+      "head_sha": "7e4c3d830dfa8f8064d544b4a6570267a9148de7",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-11-25T18:39:11Z",
+      "html_url": "https://github.com/Dimon7128/marcotech/actions/runs/45677335057"
+    },
+    {
+      "run_number": 3,
+      "id": 45677710752,
+      "head_sha": "45051f0bc9f6355ea5b6ac032da7576679739fd4",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-11-25T18:41:27Z",
+      "html_url": "https://github.com/Dimon7128/marcotech/actions/runs/45677710752",
+      "job_steps": [
+        {
+          "job": "check-and-build",
+          "steps": [
+            {
+              "name": "Check out repository",
+              "conclusion": "success"
+            },
+            {
+              "name": "Set up Python",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run API tests",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Build Docker image",
+              "conclusion": "skipped"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

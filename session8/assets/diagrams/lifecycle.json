@@ -1,0 +1,13 @@
+{
+  "width": 11.86, "height": 2.55, "node_width": 1.98, "node_height": 0.83,
+  "nodes":[
+    {"id":"data","label":"Data","x":0.02,"y":0.12},
+    {"id":"train","label":"Train","x":2.48,"y":0.12},
+    {"id":"evaluate","label":"Evaluate","x":4.94,"y":0.12},
+    {"id":"serve","label":"Serve","x":7.38,"y":0.12},
+    {"id":"observe","label":"Observe","x":9.84,"y":0.12},
+    {"id":"review","label":"Review","x":9.84,"y":1.7},
+    {"id":"candidate","label":"Retrain?","x":2.48,"y":1.7}
+  ],
+  "arrows":[["data","train"],["train","evaluate"],["evaluate","serve"],["serve","observe"],["observe","review"],["review","candidate"],["candidate","train"]]
+}

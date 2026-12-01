@@ -1,0 +1,29 @@
+{
+  "scope": "local Docker build and loopback HTTP; working tree based on repository revision 0ff441ec80a0",
+  "daemon": "25.0.16",
+  "architecture": "amd64",
+  "container_user": "65534:65534",
+  "initial_failure": "Transient TCP reset while Uvicorn started. Readiness retries now cover connection resets as well as refused connections.",
+  "releases": [
+    {
+      "version": "v1",
+      "local_image_id": "sha256:f95463b18aa0a82dde8720191384c49957eb9669885095a1bb3804ce2cabe5bc",
+      "pytest_passed": 8,
+      "health": 200,
+      "synthetic_ham": "ham",
+      "synthetic_spam": "spam",
+      "blank": 422
+    },
+    {
+      "version": "v2",
+      "local_image_id": "sha256:a8347cebbf8beeb62372e7ba1ac19c809ae7a182c46d0fbc25a2a871e4b2c375",
+      "pytest_passed": 8,
+      "health": 200,
+      "synthetic_ham": "ham",
+      "synthetic_spam": "spam",
+      "blank": 422
+    }
+  ],
+  "cloud_status": "ECR manifest digests and the ALB URL require an approved AWS deployment.",
+  "base_image_index": "sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d"
+}

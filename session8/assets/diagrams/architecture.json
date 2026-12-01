@@ -1,0 +1,21 @@
+{
+  "width": 11.85, "height": 3.63, "node_width": 2.55, "node_height": 0.81,
+  "nodes": [
+    {"id":"local", "label":"Reviewed files", "x":0.02, "y":0.08, "stage":1},
+    {"id":"s3", "label":"S3 versions", "x":3.12, "y":0.08, "stage":1},
+    {"id":"image", "label":"Image + model", "x":0.02, "y":1.36, "stage":2},
+    {"id":"ecr", "label":"ECR digest", "x":3.12, "y":1.36, "stage":3},
+    {"id":"task", "label":"ECS / Fargate", "x":6.22, "y":1.36, "stage":4},
+    {"id":"alb", "label":"ALB · port 80", "x":6.22, "y":0.08, "stage":4},
+    {"id":"client", "label":"Instructor /32", "x":9.28, "y":0.08, "stage":4},
+    {"id":"logs", "label":"CloudWatch", "x":9.28, "y":1.36, "stage":5},
+    {"id":"windows", "label":"Synthetic SMS", "x":0.02, "y":2.78, "stage":6},
+    {"id":"review", "label":"Offline Evidently", "x":3.12, "y":2.78, "stage":6}
+  ],
+  "annotations": [
+    {"stage":3, "label":"OIDC publish", "x":2.31, "y":2.23, "w":2.39},
+    {"stage":4, "label":"VPC · 2 AZs · IP targets", "x":6.22, "y":2.67, "w":5.6},
+    {"stage":4, "label":"Execution role · pull + logs", "x":6.22, "y":3.14, "w":5.6}
+  ],
+  "arrows": [["local","s3"],["local","image"],["image","ecr"],["ecr","task"],["client","alb"],["alb","task"],["task","logs"],["windows","review"]]
+}

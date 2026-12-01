@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 853.92 183.6" role="img">
+<title>lifecycle</title>
+<defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#196B24"/></marker></defs>
+<line x1="146.16000000000003" y1="38.519999999999996" x2="175.67999999999995" y2="38.519999999999996" stroke="#196B24" stroke-width="1.8" marker-end="url(#arrow)"/>
+<line x1="323.28000000000003" y1="38.519999999999996" x2="352.8" y2="38.519999999999996" stroke="#196B24" stroke-width="1.8" marker-end="url(#arrow)"/>
+<line x1="500.4000000000001" y1="38.519999999999996" x2="528.4799999999999" y2="38.519999999999996" stroke="#196B24" stroke-width="1.8" marker-end="url(#arrow)"/>
+<line x1="676.0799999999999" y1="38.519999999999996" x2="705.6" y2="38.519999999999996" stroke="#196B24" stroke-width="1.8" marker-end="url(#arrow)"/>
+<line x1="779.76" y1="70.55999999999999" x2="779.76" y2="119.51999999999998" stroke="#196B24" stroke-width="1.8" marker-end="url(#arrow)"/>
+<line x1="706.32" y1="152.27999999999997" x2="324.0" y2="152.27999999999997" stroke="#196B24" stroke-width="1.8" marker-end="url(#arrow)"/>
+<line x1="249.83999999999997" y1="120.24" x2="249.83999999999997" y2="71.27999999999999" stroke="#196B24" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="1.44" y="8.64" width="142.56" height="59.76" fill="#F1F7F2" stroke="#196B24"/>
+<text x="72.72" y="46.519999999999996" text-anchor="middle" font-family="Aptos,Arial,sans-serif" font-size="24" fill="#24292D">Data</text>
+<rect x="178.56" y="8.64" width="142.56" height="59.76" fill="#F1F7F2" stroke="#196B24"/>
+<text x="249.83999999999997" y="46.519999999999996" text-anchor="middle" font-family="Aptos,Arial,sans-serif" font-size="24" fill="#24292D">Train</text>
+<rect x="355.68" y="8.64" width="142.56" height="59.76" fill="#F1F7F2" stroke="#196B24"/>
+<text x="426.96000000000004" y="46.519999999999996" text-anchor="middle" font-family="Aptos,Arial,sans-serif" font-size="24" fill="#24292D">Evaluate</text>
+<rect x="531.36" y="8.64" width="142.56" height="59.76" fill="#F1F7F2" stroke="#196B24"/>
+<text x="602.64" y="46.519999999999996" text-anchor="middle" font-family="Aptos,Arial,sans-serif" font-size="24" fill="#24292D">Serve</text>
+<rect x="708.48" y="8.64" width="142.56" height="59.76" fill="#F1F7F2" stroke="#196B24"/>
+<text x="779.76" y="46.519999999999996" text-anchor="middle" font-family="Aptos,Arial,sans-serif" font-size="24" fill="#24292D">Observe</text>
+<rect x="708.48" y="122.39999999999999" width="142.56" height="59.76" fill="#F1F7F2" stroke="#196B24"/>
+<text x="779.76" y="160.27999999999997" text-anchor="middle" font-family="Aptos,Arial,sans-serif" font-size="24" fill="#24292D">Review</text>
+<rect x="178.56" y="122.39999999999999" width="142.56" height="59.76" fill="#F1F7F2" stroke="#196B24"/>
+<text x="249.83999999999997" y="160.27999999999997" text-anchor="middle" font-family="Aptos,Arial,sans-serif" font-size="24" fill="#24292D">Retrain?</text>
+</svg>
