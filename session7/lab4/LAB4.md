@@ -1,6 +1,6 @@
 # Lab 4 — Investigate an Alert with Code
 
-**45 minutes, individual practice.** Read [INCIDENT.md](lab4/INCIDENT.md), complete three checks, test an alert threshold, and justify a next action. Keep all work locally; no name, upload or submission is required. Optional peer discussion follows your own conclusion.
+**45 minutes, individual practice.** Read [INCIDENT.md](INCIDENT.md), complete three checks, test an alert threshold, and justify a next action. This is for your own practice. Nothing needs to be submitted; notes and peer discussion are optional.
 
 All SMS and operational facts are synthetic. There are no true labels, model predictions or held-out test data. Use Lab 3's Python environment and reporting API. No training, live API, AWS or Docker is needed.
 
@@ -24,7 +24,7 @@ python3 -m venv .venv
 .venv/bin/python run_report.py
 ```
 
-You can use [monitoring_incident.ipynb](lab4/monitoring_incident.ipynb) with the lab kernel instead. Edit [investigate.py](lab4/investigate.py) for either route; its incomplete version prints `null` for the three unfinished checks.
+You can use [monitoring_incident.ipynb](monitoring_incident.ipynb) with the lab kernel instead. Edit [investigate.py](investigate.py) for either route; its incomplete version prints `null` for the three unfinished checks.
 
 | Stage | Time | Task |
 | --- | ---: | --- |
@@ -32,7 +32,7 @@ You can use [monitoring_incident.ipynb](lab4/monitoring_incident.ipynb) with the
 | Calculate | 10 min | Complete the three checks below; run investigate.py. |
 | Generate | 10 min | Run run_report.py or the notebook; open output/monitoring_report.html and inspect both feature rows. |
 | Test | 10 min | Change the alert threshold from 60 to 70 percentage points. Compare the two results and the report. |
-| Decide | 10 min | Use DECISION_NOTES.md for a short personal decision and a concrete next check. |
+| Decide | 10 min | Think through the self-check questions below and choose a concrete next check. |
 
 ## Complete three checks
 
@@ -46,8 +46,25 @@ Run with `--threshold-pp 60`, then `--threshold-pp 70`. Save or note each result
 
 The two features retain the earlier definitions: stored character count and lowercased substring detection for `http://`, `https://` or `www.`. Only these derived features enter Evidently, current first and reference second. A link flag is not a spam label.
 
-This incident uses two deterministic, 200-message batches. Equal-length link/printed-handout phrases isolate the URL change. Do not copy Lab 3's conclusion without measuring both features. See [HINTS.md](lab4/HINTS.md) one hint at a time.
+This incident uses two deterministic, 200-message batches. Equal-length link/printed-handout phrases isolate the URL change. Do not copy Lab 3's conclusion without measuring both features. See [HINTS.md](HINTS.md) one hint at a time.
 
 Choose keep monitoring, investigate further or consider retraining using the available evidence. Data drift may coexist with unchanged model quality. A new labelled sample can evaluate the active model separately, with matching predictions and a suitable sampling method; these unlabelled files cannot.
 
-If setup fails, use the prepared [HTML](lab4/output/monitoring_report.html) and [summary](lab4/output/FEATURE_SUMMARY.md), calculate the change manually and evaluate both thresholds on paper. The summary alone cannot prove full distribution equality: compare length counts from the CSVs or keep that check unverified. Keep [DECISION_NOTES.md](lab4/DECISION_NOTES.md) for yourself. See [TROUBLESHOOTING.md](lab4/TROUBLESHOOTING.md).
+## Self-check
+
+Consider these questions on your own or discuss with a peer. A written report is not required.
+
+1. What changed? Identify a chart or count, the reference/current batches and the units.
+2. Are the full length distributions equal? Did you actually compare them, or only their means?
+3. What alerts do you get at thresholds 60 pp and 70 pp? Why does changing the threshold leave the data unchanged?
+4. What remains unknown about prediction quality? Choose keep monitoring, investigate further or consider retraining, and explain your reasoning.
+5. What concrete collection/processing check or quality evidence would you seek next? If considering retraining, how would you evaluate a candidate before release?
+
+<details>
+<summary>Check your results after trying</summary>
+
+Reference/current URL shares are 10% and 70%, so the increase is 60 percentage points. The complete length distributions are equal in these equally sized batches; mean length is 75.7 in both. The inclusive rule alerts at 60 pp and does not alert at 70 pp. Neither changing that threshold nor observing data drift establishes the model's quality. Investigating collection/processing and gathering matching predictions and reliable labels is a reasonable next step.
+
+</details>
+
+If setup fails, use the prepared [HTML](output/monitoring_report.html) and [summary](output/FEATURE_SUMMARY.md), calculate the change manually and evaluate both thresholds on paper. The summary alone cannot prove full distribution equality: compare length counts from the CSVs or keep that check unverified. See [TROUBLESHOOTING.md](TROUBLESHOOTING.md).

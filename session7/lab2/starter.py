@@ -1,6 +1,6 @@
 """Lab 2: compare synthetic SMS batches. Complete the three TODOs below.
 
-Run with the Python environment described in ../LAB2.md: python starter.py
+Run with the Python environment described in LAB2.md: python starter.py
 Loading, feature calculation and printing are supplied. No model is trained.
 """
 
@@ -56,4 +56,4 @@ if __name__ == "__main__":
     try:
         main()
     except FileNotFoundError:
-        raise SystemExit("Keep reference.csv and current.csv beside starter.py. See ../LAB2.md or use EXPECTED_RESULTS.md.")
+        raise SystemExit("Keep reference.csv and current.csv beside starter.py. See LAB2.md or use EXPECTED_RESULTS.md.")

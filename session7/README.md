@@ -1,6 +1,6 @@
 # Session 7 — Start here
 
-Use this folder for all four labs. Work on your own copy; keep personal notes. No names or submissions are required.
+Use this folder for all four labs. Each lab has one guide containing its exercises and self-checks. This is for your own practice: nothing needs to be submitted, and notes or discussion are optional.
 
 All SMS, incidents and service facts are synthetic classroom examples. No live API, trained model, AWS, Docker or GitHub setup is needed.
 
@@ -18,10 +18,10 @@ All SMS, incidents and service facts are synthetic classroom examples. No live A
 
 | Guide | Working folder | Hands-on time | Task |
 | --- | --- | ---: | --- |
-| [LAB1.md](LAB1.md) | lab1/ | 10 min | Calculate log signals; reveal labelled quality evidence separately. |
-| [LAB2.md](LAB2.md) | lab2/ | 15 min | Complete three calculations; probe a URL rule and compare features. |
-| [LAB3.md](LAB3.md) | lab3/ | 25 min | Calculate rates, generate a report and run a feature experiment. |
-| [LAB4.md](LAB4.md) | lab4/ | 45 min | Complete checks, test alert thresholds and justify an action. |
+| [Lab 1](lab1/LAB1.md) | lab1/ | 10 min | Calculate log signals; reveal labelled quality evidence separately. |
+| [Lab 2](lab2/LAB2.md) | lab2/ | 15 min | Complete three calculations; probe a URL rule and compare features. |
+| [Lab 3](lab3/LAB3.md) | lab3/ | 25 min | Calculate rates, generate a report and run a feature experiment. |
+| [Lab 4](lab4/LAB4.md) | lab4/ | 45 min | Complete checks, test alert thresholds and justify an action. |
 
 The session has 173 teaching minutes plus 7 flexible support minutes, with 95 minutes of hands-on work. Part 1 is 18 minutes. Prepare Python 3.10 and the pinned packages before class for Labs 2–4. Lab 1 uses standard-library Python, with a spreadsheet fallback. Use a separate environment from the existing saved model.
 
@@ -31,19 +31,17 @@ Open each working folder in your editor and run that guide’s commands there. K
 
 | Files | Use |
 | --- | --- |
-| LAB1.md–LAB4.md | Setup, timing, tasks and fallback instructions. |
-| lab1/metadata.csv, labels.csv, starter.py, WORKSHEET.md | Body-free monitoring calculations, separate synthetic truth and personal checks. records.csv is optional. |
+| lab1/LAB1.md through lab4/LAB4.md | One guide per lab: setup, technical tasks, self-check questions and fallback instructions. |
+| lab1/metadata.csv, labels.csv, starter.py | Body-free monitoring calculations, separate synthetic truth and personal checks. records.csv is optional. |
 | lab2/starter.py, reference.csv, current.csv | Three TODO summaries and two ten-message batches. |
-| lab2/requirements.txt, WORKSHEET.md, EXPECTED_RESULTS.md | Setup, interpretation and calculated fallback. |
+| lab2/requirements.txt, EXPECTED_RESULTS.md | Setup, interpretation and calculated fallback. |
 | lab3/monitoring_report.ipynb, lab4/monitoring_incident.ipynb | Guided notebooks that use the editable exercise scripts. |
 | lab3/ and lab4/monitoring.py, run_report.py | Feature/report code and complete runnable scripts. |
 | lab3/ and lab4/requirements.txt | Same tested packages: Evidently 0.7.23, pandas 2.2.3, NumPy 2.2.6, ipykernel 7.3.0. |
 | lab3/ and lab4/data/ | Synthetic reference/current CSVs. |
 | lab3/ and lab4/output/ | Prepared HTML, feature summary and actual chart for fallback. |
-| lab3/exercise.py, WORKSHEET.md | Two TODO calculations, a separate feature experiment and personal checks. |
-| lab4/investigate.py, INCIDENT.md, HINTS.md, DECISION_NOTES.md | Three TODO checks, alert thresholds, evidence, hints and personal decision notes. |
+| lab3/exercise.py | Two TODO calculations, a separate feature experiment and personal checks. |
+| lab4/investigate.py, INCIDENT.md, HINTS.md | Three TODO checks, alert thresholds, evidence and optional hints. |
 | lab3/ and lab4/TROUBLESHOOTING.md | Brief fixes and the fallback procedure. |
 
 If setup fails, inspect the prepared report, chart and summary and answer the same questions. Data drift describes changing inputs; reliable labels and matching predictions are needed to judge quality.
-
-Instructor materials, including the presentation, Hebrew notes, solutions and editable sources, are in [instructor/README.md](instructor/README.md).

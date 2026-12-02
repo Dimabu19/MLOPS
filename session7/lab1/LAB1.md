@@ -1,6 +1,6 @@
 # Lab 1 — Build a Monitor Without Reading Messages
 
-**10 minutes, guided.** Choose monitoring signals, complete two calculations, and identify what the log cannot tell you. Keep your work locally; no name or submission is required.
+**10 minutes, guided.** Choose monitoring signals, complete two calculations, and identify what the log cannot tell you. This is for your own practice. Nothing needs to be submitted; notes and discussion are optional.
 
 All records, labels and response times are synthetic. No live service or saved classifier is run. Start with [metadata.csv](metadata.csv): it contains **no message bodies and no true labels**. Length was computed at the input boundary; status, latency, prediction and model version are simulated log fields. Computing length or URL presence requires access to the input in the processing pipeline. Inspecting the resulting aggregates does not require a person to read the messages.
 
@@ -55,6 +55,30 @@ The label file is **extra evidence**, absent from an unlabelled stream. Reliable
 
 ## 4. Self-check — 1 minute
 
-Use [WORKSHEET.md](WORKSHEET.md) as personal notes or discuss aloud. Explain how 0% HTTP errors can coexist with classification mistakes. Name the extra evidence used by the second command.
+Think through these questions; jot down answers only if helpful:
 
-If Python is unavailable, calculate both rates from the six metadata rows and use the worksheet's label reveal. No raw SMS text is needed. The earlier [records.csv](records.csv) remains an optional synthetic example for the instructor; reading it is not required.
+1. How can 0% HTTP errors coexist with classification mistakes?
+2. Is the predicted spam percentage the same as spam precision? What extra evidence did `--with-labels` add?
+3. Could a fresh labelled sample be passed through the active model and evaluated? Which records would those quality results describe?
+
+<details>
+<summary>Check your results after trying</summary>
+
+The log has 6 successful requests, 0% HTTP errors, 50% predicted spam and mean latency 55 ms. Those signals do not establish whether predictions are correct.
+
+The separate synthetic label file reveals:
+
+| Record | Predicted | True label |
+| --- | --- | --- |
+| sms-01 | ham | spam |
+| sms-02 | ham | ham |
+| sms-03 | spam | spam |
+| sms-04 | spam | ham |
+| sms-05 | ham | ham |
+| sms-06 | spam | spam |
+
+With spam as the positive class: TP=2, FP=1, FN=1, TN=2. Precision and recall are both 2/3, or 66.7%. The predictions stayed the same; the second step added matching true labels. A fresh labelled sample can evaluate the active model, with results describing that sample.
+
+</details>
+
+If Python is unavailable, calculate the rates from the six metadata rows, then compare the predictions and labels above. No raw SMS text is needed. [records.csv](records.csv) contains optional synthetic message examples.

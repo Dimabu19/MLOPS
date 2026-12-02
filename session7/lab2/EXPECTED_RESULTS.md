@@ -2,7 +2,7 @@
 
 **Synthetic teaching scenarios only.** Values below come from executing the completed student exercise on the supplied CSVs. The batches contain no true labels or model predictions.
 
-If Python is unavailable, inspect one original message from each CSV, compare the following values, and answer WORKSHEET.md.
+If Python is unavailable, inspect one original message from each CSV, compare the following values, and use the self-check questions in LAB2.md.
 
 | Feature | Reference | Current |
 | --- | ---: | ---: |

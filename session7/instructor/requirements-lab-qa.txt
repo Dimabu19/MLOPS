@@ -1,3 +1,0 @@
--r labs/lab3/requirements.txt
-nbformat==5.11.1
-nbclient==0.11.0
