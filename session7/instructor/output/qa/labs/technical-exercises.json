@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "python": "3.10.12",
+  "checks": [
+    "Lab 1: completed rates, body-free log, label join, zero denominator and unchanged predictions with different truth",
+    "Lab 3: completed comparison, executed feature experiment, unchanged length, baseline and source CSVs preserved",
+    "Lab 4: full distributions, equal-mean counterexample, inclusive threshold boundary and both CLI outputs",
+    "Distributed TODO sources preserved; scripts execute outside the lab working directory"
+  ],
+  "source_sha256": {
+    "lab1/starter.py": "b59b314ea349665eee788baee6e8b34e668de2b1bac64a0607f8f174872a52de",
+    "lab3/exercise.py": "175ecc96d9a1ee9b3cd22960ce47403fd5367dd945cd07108d82eca12f65778e",
+    "lab4/investigate.py": "0bc88bb9ac0d68ebf1a2fcde155b50af49f2997442e97a0eb7ff1614b4e2a700"
+  }
+}

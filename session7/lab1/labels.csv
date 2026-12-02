@@ -1,0 +1,7 @@
+record_id,true_label
+sms-01,spam
+sms-02,ham
+sms-03,spam
+sms-04,ham
+sms-05,ham
+sms-06,spam

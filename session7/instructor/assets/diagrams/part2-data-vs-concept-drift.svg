@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1141.44" height="321.6" viewBox="0 0 856.08 241.2" role="img">
+<title>Data drift versus concept drift in the SMS classifier</title>
+<!-- Generated from the same JSON as the native PowerPoint diagram. -->
+<rect x="0" y="0" width="412.56" height="241.2" fill="#F1F7F2" stroke="#D5DDD6" stroke-width="1"/>
+<rect x="443.52" y="0" width="412.56" height="241.2" fill="#F5F6F7" stroke="#D5DDD6" stroke-width="1"/>
+<text x="18" y="45.66" font-family="Aptos,Arial,sans-serif" font-size="30" font-weight="bold" fill="#196B24" text-anchor="start">
+<tspan x="18" dy="0">Data drift</tspan>
+</text>
+<text x="461.52" y="45.66" font-family="Aptos,Arial,sans-serif" font-size="30" font-weight="bold" fill="#196B24" text-anchor="start">
+<tspan x="461.52" dy="0">Concept drift</tspan>
+</text>
+<text x="18" y="110.2" font-family="Aptos,Arial,sans-serif" font-size="28" font-weight="normal" fill="#24292D" text-anchor="start">
+<tspan x="18" dy="0">Inputs look different.</tspan>
+</text>
+<text x="461.52" y="110.2" font-family="Aptos,Arial,sans-serif" font-size="28" font-weight="normal" fill="#24292D" text-anchor="start">
+<tspan x="461.52" dy="0">Input-to-label</tspan>
+<tspan x="461.52" dy="30.8">relationship changes.</tspan>
+</text>
+<text x="18" y="204" font-family="Aptos,Arial,sans-serif" font-size="24" font-weight="normal" fill="#24292D" text-anchor="start">
+<tspan x="18" dy="0">Longer messages.</tspan>
+</text>
+<text x="461.52" y="196.8" font-family="Aptos,Arial,sans-serif" font-size="24" font-weight="normal" fill="#24292D" text-anchor="start">
+<tspan x="461.52" dy="0">Same pattern, different</tspan>
+<tspan x="461.52" dy="26.4">correct label.</tspan>
+</text>
+</svg>

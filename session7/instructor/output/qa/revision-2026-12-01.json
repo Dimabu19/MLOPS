@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "date": "2026-12-01",
+  "slides": 45,
+  "teaching_minutes": 173,
+  "buffer_minutes": 7,
+  "hands_on_minutes": 95,
+  "deck_sha256": "dcde70f3f54b1ca17eb0cb450e518de752b4b0500c07515ef1b022f0279de6fd",
+  "pdf_sha256": "ac98348f60868519186a84783835c86c1c0c0e14ef3d0653a2138fc6ead4ac13",
+  "checks": [
+    "editable source text",
+    "embedded Hebrew notes match sources",
+    "RTL note paragraphs",
+    "PPTX archive and relationships",
+    "shape bounds and text box overlap",
+    "word budgets and font sizes",
+    "all slide text present in rendered PDF",
+    "timing and explicit buffer"
+  ],
+  "renderer": "LibreOffice 7.3.7.2, extracted under /tmp",
+  "font_substitutions": {
+    "Aptos": "DejaVu Sans",
+    "Aptos Display": "DejaVu Sans",
+    "Aptos Mono": "DejaVu Sans",
+    "Arial": "Liberation Sans"
+  },
+  "notes_pdf": "Not exported: local UNO connection timed out; embedded PPTX notes checked directly.",
+  "manual_visual_review": {
+    "status": "PASS",
+    "pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      18,
+      27,
+      40,
+      41,
+      42,
+      43
+    ],
+    "scope": "Contact sheet of Part 1 and the revised lab instruction slides; no visible clipping or collisions."
+  }
+}

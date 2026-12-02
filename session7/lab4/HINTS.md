@@ -1,21 +1,21 @@
 # Optional hints
 
-Read one hint, then try again before opening the next.
+Try one hint at a time. No submission is required.
 
-<details><summary>Hint 1 — Where to look</summary>
+<details><summary>Hint 1 — Calculate before interpreting</summary>
 
-Open the feature rows in the drift report. Read the reference/current legend. Use output/FEATURE_SUMMARY.md if a chart is difficult to read.
-
-</details>
-
-<details><summary>Hint 2 — What to compare</summary>
-
-Compare both `message_length` and `has_url`. Are they changing in the same way? Name the denominator when comparing URL-like counts.
+In investigate.py, subtract reference_share from current_share. Both are percentages, so the difference is in percentage points. Check the denominator against the batch size.
 
 </details>
 
-<details><summary>Hint 3 — What it proves</summary>
+<details><summary>Hint 2 — Compare distributions and a boundary</summary>
 
-A changed input pattern is an observation. Check whether you have matching predictions and reliable labels before judging prediction quality. Consider whether collection or processing needs verification.
+Use reference_lengths.equals(current_lengths), not just equality of means. The alert rule is change_pp >= threshold_pp. An increase exactly equal to the threshold should trigger it. Try 60, then 70.
+
+</details>
+
+<details><summary>Hint 3 — Separate evidence from policy</summary>
+
+Open each feature row in the report. A changed threshold can change your alert while the data and Evidently report remain identical. Neither result measures quality without matching predictions and true labels.
 
 </details>

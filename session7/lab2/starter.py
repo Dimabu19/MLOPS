@@ -1,6 +1,6 @@
-"""Lab 2: compare synthetic SMS batches. Complete the single TODO below.
+"""Lab 2: compare synthetic SMS batches. Complete the three TODOs below.
 
-Run with the Python environment described in README.md: python starter.py
+Run with the Python environment described in ../LAB2.md: python starter.py
 Loading, feature calculation and printing are supplied. No model is trained.
 """
 
@@ -28,10 +28,14 @@ def load_features(filename):
 def summarize(features):
     # TODO: replace None with the mean of the message_length column.
     average_length = None
-    url_percentage = 100 * features["has_url_like"].mean()
+    # TODO: a Boolean mean is a share; multiply by 100 for a percentage.
+    url_percentage = None
+    # TODO: percentage with at least 100 characters (include exactly 100).
+    long_message_percentage = None
     return {
         "Average length (characters)": average_length,
         "URL-like messages (%)": url_percentage,
+        "Messages with at least 100 characters (%)": long_message_percentage,
     }
 
 

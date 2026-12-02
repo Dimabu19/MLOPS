@@ -1,26 +1,16 @@
-# Lab 2 — Compare and explain
+# Lab 2 — Personal comparison
 
-**Synthetic teaching batches only.** Use your completed script's results, or the prepared summary in `EXPECTED_RESULTS.md` if Python is unavailable. Inspect one original SMS from each batch as well.
+No name or submission is required. Use your completed script or the prepared fallback.
 
-| Feature | Reference | Current |
-| --- | --- | --- |
-| Average message length, in characters | __________ | __________ |
-| Messages containing URL-like patterns, % | __________ | __________ |
+| Measurement | Reference | Current | Current minus reference |
+| --- | --- | --- | --- |
+| Mean length, characters | | | characters |
+| URL-like messages, % | | | percentage points |
+| Messages at least 100 characters, % | | | percentage points |
 
-1. **What changed?** State a measurement and its direction for each feature.
+1. Predict, then run the four URL probes in the guide. Explain the bare-domain result and check why cur-06 matches uppercase `WWW.`.
+2. Describe the measured input changes. Do they establish concept drift or lower model quality? Could quality remain unchanged?
+3. Name one concrete data collection or preprocessing check.
+4. How could you evaluate the active model using a new labelled sample? What prevents the unlabelled CSVs here from providing precision/recall?
 
-   __________________________________________________________
-
-2. **Is this evidence of data drift in this synthetic scenario?** Explain your reasoning. Does it establish concept drift?
-
-   __________________________________________________________
-
-3. **Can we conclude that the classifier became less accurate?** Identify the evidence that is available or missing.
-
-   __________________________________________________________
-
-4. **What additional evidence would help?** Suggest a practical next check before making a retraining decision.
-
-   __________________________________________________________
-
-Be ready to explain why a longer message or a URL-like string does not determine its spam/ham label.
+Self-check: mean length 25.4 → 109.0 (+83.6 characters); URL-like 20% → 80% (+60 percentage points); long messages 0% → 80%. Probe outputs: False, True, True, False. Input drift alone does not establish a change in classification quality.

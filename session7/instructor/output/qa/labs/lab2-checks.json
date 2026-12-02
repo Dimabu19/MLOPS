@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "python": "3.10.12",
+  "dependencies": {
+    "pandas": "2.2.3",
+    "numpy": "2.2.6",
+    "python-dateutil": "3.0.0",
+    "pytz": "2026.6",
+    "six": "1.17.0",
+    "tzdata": "2026.6"
+  },
+  "source_sha256": {
+    "starter.py": "5c3d2d73ebe31e135c19573e4055c20745e1e300d4e8ede8973a414b8e22eb3b",
+    "reference.csv": "88647dff87a5a2a2954377716194a6232b5d91fa6602ac9482cf25844f4b9146",
+    "current.csv": "2213874bf42d01604dded67016f9cfda50c2df97fbf00d26bd54e1367612159e",
+    "requirements.txt": "83ab76601ed236641a6af07231500a19a0a0a70190e271967073669476c89798",
+    "README.md": "990d28155663bd5b7bf945a5de9ac93fcc1ae8cc2798900ec456f9f5115ad959",
+    "WORKSHEET.md": "f61a56725f462ecf27cb2a97c4fecc36155d1ae68570f7e2fc297bdc9aca2ee4",
+    "EXPECTED_RESULTS.md": "56b3404f26d78fa260dc8bd72a414249746c03602475df9633da2f46592d953b",
+    "expected_results.json": "802a83f40d05457dcdb03ca17f902cbc4fb317b27847b25a725e28fd58838917"
+  },
+  "checks": [
+    "original starter executes with intentional TODO",
+    "completed student copy executes",
+    "execution works outside script directory",
+    "pandas results equal independent CSV calculations",
+    "all three completed summaries agree",
+    "all per-record features agree",
+    "URL rule and its documented limitations",
+    "fallback and expected results match real data",
+    "original starter preserved"
+  ],
+  "results": {
+    "Reference": {
+      "rows": 10,
+      "average_length": 25.4,
+      "url_like_count": 2,
+      "url_like_percentage": 20.0,
+      "long_message_percentage": 0.0
+    },
+    "Current": {
+      "rows": 10,
+      "average_length": 109.0,
+      "url_like_count": 8,
+      "url_like_percentage": 80.0,
+      "long_message_percentage": 80.0
+    }
+  },
+  "classroom_timing": "15-minute teaching plan; not measured with students",
+  "platform": "Linux execution; Windows/macOS commands reviewed, not executed"
+}

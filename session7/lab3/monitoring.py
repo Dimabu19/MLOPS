@@ -56,7 +56,7 @@ def make_report(reference_features, current_features):
     return Report([DataDriftPreset()]).run(current, reference)
 
 
-def export_report(result, reference_features, current_features, output):
+def export_report(result, reference_features, current_features, output, context_note=None):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     result.save_html(str(output / "monitoring_report.html"))
@@ -64,8 +64,10 @@ def export_report(result, reference_features, current_features, output):
     summary = {"synthetic": True, "evidently_version": version("evidently"),
                "reference": summarize(reference_features), "current": summarize(current_features),
                "quality_evidence": "No labels or matching predictions; accuracy is unknown."}
+    if context_note:
+        summary["context_note"] = context_note
     (output / "feature_summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-    lines = ["# Synthetic SMS feature summary", "", "Computed directly from the supplied CSVs.", "",
+    lines = ["# Synthetic SMS feature summary", "", context_note or "Computed directly from the supplied CSVs.", "",
              "| Batch | Messages | Mean characters | URL-like messages | URL-like share |",
              "| --- | ---: | ---: | ---: | ---: |"]
     for label, key in [("Reference (earlier)", "reference"), ("Current (newer)", "current")]:

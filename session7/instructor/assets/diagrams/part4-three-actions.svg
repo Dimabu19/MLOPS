@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1141.44" height="321.6" viewBox="0 0 856.08 241.2" role="img">
+<title>Three evidence-based responses</title>
+<!-- Generated from the same JSON as the native PowerPoint diagram. -->
+<rect x="0" y="0" width="264.72" height="241.2" fill="#F1F7F2" stroke="#D5DDD6" stroke-width="1"/>
+<text x="16.56" y="43.7" font-family="Aptos,Arial,sans-serif" font-size="26" font-weight="bold" fill="#196B24" text-anchor="start">
+<tspan x="16.56" dy="0">Keep</tspan>
+<tspan x="16.56" dy="28.6">monitoring</tspan>
+</text>
+<text x="16.56" y="135.6" font-family="Aptos,Arial,sans-serif" font-size="24" font-weight="normal" fill="#24292D" text-anchor="start">
+<tspan x="16.56" dy="0">Stable quality;</tspan>
+<tspan x="16.56" dy="26.4">change understood</tspan>
+</text>
+<rect x="295.68" y="0" width="264.72" height="241.2" fill="#F5F6F7" stroke="#D5DDD6" stroke-width="1"/>
+<text x="312.24" y="43.7" font-family="Aptos,Arial,sans-serif" font-size="26" font-weight="bold" fill="#196B24" text-anchor="start">
+<tspan x="312.24" dy="0">Investigate</tspan>
+<tspan x="312.24" dy="28.6">further</tspan>
+</text>
+<text x="312.24" y="135.6" font-family="Aptos,Arial,sans-serif" font-size="24" font-weight="normal" fill="#24292D" text-anchor="start">
+<tspan x="312.24" dy="0">Missing evidence;</tspan>
+<tspan x="312.24" dy="26.4">cause unclear</tspan>
+</text>
+<rect x="591.36" y="0" width="264.72" height="241.2" fill="#F5F6F7" stroke="#D5DDD6" stroke-width="1"/>
+<text x="607.92" y="43.7" font-family="Aptos,Arial,sans-serif" font-size="26" font-weight="bold" fill="#196B24" text-anchor="start">
+<tspan x="607.92" dy="0">Consider</tspan>
+<tspan x="607.92" dy="28.6">retraining</tspan>
+</text>
+<text x="607.92" y="135.6" font-family="Aptos,Arial,sans-serif" font-size="24" font-weight="normal" fill="#24292D" text-anchor="start">
+<tspan x="607.92" dy="0">Quality loss</tspan>
+<tspan x="607.92" dy="26.4">needs a remedy</tspan>
+</text>
+</svg>

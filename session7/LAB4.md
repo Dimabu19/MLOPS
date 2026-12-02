@@ -1,14 +1,17 @@
-# Lab 4 — Monitoring Incident Challenge
+# Lab 4 — Investigate an Alert with Code
 
-**45 minutes, individual investigation.** Read [INCIDENT.md](lab4/INCIDENT.md), inspect the evidence and recommend an action. Use optional peer discussion after writing your own conclusion. All SMS and operational facts are synthetic. No real messages, held-out test data, labels or model predictions are included.
+**45 minutes, individual practice.** Read [INCIDENT.md](lab4/INCIDENT.md), complete three checks, test an alert threshold, and justify a next action. Keep all work locally; no name, upload or submission is required. Optional peer discussion follows your own conclusion.
 
-Use the same Python environment and pinned reporting API as Lab 3. Prepare it before class. The tested setup is Python 3.10.12, Evidently 0.7.23, pandas 2.2.3 and NumPy 2.2.6. No model training, live API, AWS or Docker is needed.
+All SMS and operational facts are synthetic. There are no true labels, model predictions or held-out test data. Use Lab 3's Python environment and reporting API. No training, live API, AWS or Docker is needed.
+
+## Prepare before class
 
 Windows PowerShell, from the `lab4/` folder:
 
 ```powershell
 py -3.10 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe investigate.py --threshold-pp 60
 .\.venv\Scripts\python.exe run_report.py
 ```
 
@@ -17,23 +20,34 @@ macOS/Linux, from the `lab4/` folder:
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python investigate.py --threshold-pp 60
 .venv/bin/python run_report.py
 ```
 
-Alternatively, open [monitoring_incident.ipynb](lab4/monitoring_incident.ipynb), select the environment's Python kernel and run from this lab directory. The supplied script and notebook are complete: spend your time interpreting evidence.
+You can use [monitoring_incident.ipynb](lab4/monitoring_incident.ipynb) with the lab kernel instead. Edit [investigate.py](lab4/investigate.py) for either route; its incomplete version prints `null` for the three unfinished checks.
 
-| Stage | Time | Your task |
+| Stage | Time | Task |
 | --- | ---: | --- |
-| Understand | 5 min | Read the incident. Separate what works, the warning, and unknowns. |
-| Inspect | 10 min | Load both CSVs in data/. Compare message count, average character length and URL-like share. |
-| Generate | 10 min | Run the supplied report and open output/monitoring_report.html. Expand relevant feature rows. |
-| Interpret | 10 min | Explain the main change. Assess whether it proves worse predictions; consider sampling or processing issues and missing evidence. |
-| Decide | 10 min | Complete submission_template.md in approximately 3–5 sentences. Choose an action and a concrete next step. |
+| Understand | 5 min | Read the incident. Separate known service facts, input evidence and unknown quality. |
+| Calculate | 10 min | Complete the three checks below; run investigate.py. |
+| Generate | 10 min | Run run_report.py or the notebook; open output/monitoring_report.html and inspect both feature rows. |
+| Test | 10 min | Change the alert threshold from 60 to 70 percentage points. Compare the two results and the report. |
+| Decide | 10 min | Use DECISION_NOTES.md for a short personal decision and a concrete next check. |
 
-The two monitoring features use exactly the Lab 2/3 definitions: stored character count and case-insensitive substring detection for `http://`, `https://` or `www.`. Evidently receives only `message_length` (numerical) and `has_url` (`yes`/`no`, categorical), with current first and reference second. A URL-like message is not automatically spam.
+## Complete three checks
 
-This incident differs from Lab 3. Inspect each feature; do not copy the earlier interpretation. The 200-message batches are deterministically generated paired notification templates. Equal-length link and printed-handout phrases deliberately hold the length distribution constant while URL frequency changes. This teaching construction does not describe a real SMS population. Generator: scripts/generate_lab4_data.py in the instructor project; no randomness is used.
+In `investigate()`:
 
-Submit **one generated or inspected report** and your completed [submission_template.md](lab4/submission_template.md). Choose among keep monitoring, investigate further or consider retraining, and justify your decision from the available evidence. If proposing retraining, explain the quality evidence and evaluation needed before release; do not train anything here.
+1. Calculate current minus reference URL share in **percentage points**.
+2. Compare the full length frequency tables. Both have already been counted and sorted. Use `reference_lengths.equals(current_lengths)`. The batches here are equally sized; comparing counts would not directly compare proportions if sizes differed. Equal means alone would not establish equal distributions.
+3. Set `alert` when the URL-share increase is **at least** `threshold_pp`. Use `>=`. This rule is for an increase; it does not test a decrease.
 
-If installation fails, inspect the prepared [HTML report](lab4/output/monitoring_report.html), [feature summary](lab4/output/FEATURE_SUMMARY.md) and [chart](lab4/output/url_distribution.png). Mark “prepared report inspected” in your submission and complete the same reasoning task. Try [HINTS.md](lab4/HINTS.md) one hint at a time. See [TROUBLESHOOTING.md](lab4/TROUBLESHOOTING.md) for brief fixes.
+Run with `--threshold-pp 60`, then `--threshold-pp 70`. Save or note each result before the second run replaces output/investigation.json. Predict the inclusive boundary result before running. Did the data change when only the threshold changed? Did you learn anything new about precision/recall? This simple threshold is a classroom policy, separate from Evidently's default drift detection.
+
+The two features retain the earlier definitions: stored character count and lowercased substring detection for `http://`, `https://` or `www.`. Only these derived features enter Evidently, current first and reference second. A link flag is not a spam label.
+
+This incident uses two deterministic, 200-message batches. Equal-length link/printed-handout phrases isolate the URL change. Do not copy Lab 3's conclusion without measuring both features. See [HINTS.md](lab4/HINTS.md) one hint at a time.
+
+Choose keep monitoring, investigate further or consider retraining using the available evidence. Data drift may coexist with unchanged model quality. A new labelled sample can evaluate the active model separately, with matching predictions and a suitable sampling method; these unlabelled files cannot.
+
+If setup fails, use the prepared [HTML](lab4/output/monitoring_report.html) and [summary](lab4/output/FEATURE_SUMMARY.md), calculate the change manually and evaluate both thresholds on paper. The summary alone cannot prove full distribution equality: compare length counts from the CSVs or keep that check unverified. Keep [DECISION_NOTES.md](lab4/DECISION_NOTES.md) for yourself. See [TROUBLESHOOTING.md](lab4/TROUBLESHOOTING.md).

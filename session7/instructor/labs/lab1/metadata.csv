@@ -1,0 +1,7 @@
+record_id,http_status,latency_ms,message_length,predicted_label,model_version
+sms-01,200,45,34,ham,sms-v1
+sms-02,200,50,26,ham,sms-v1
+sms-03,200,80,41,spam,sms-v1
+sms-04,200,55,41,spam,sms-v1
+sms-05,200,40,35,ham,sms-v1
+sms-06,200,60,49,spam,sms-v1

@@ -1,14 +1,19 @@
-# Lab 3 — Generate and Interpret a Monitoring Report
+# Lab 3 — Calculate, Generate and Test a Monitoring Report
 
-**25 minutes.** Generate an Evidently report, explain one chart, and name the evidence still needed to assess prediction quality. All messages are synthetic. These CSVs are byte-for-byte copies of Lab 2; there are no labels or model predictions. No training, live API, Docker or AWS is needed.
+**25 minutes.** Complete a numerical comparison, generate an Evidently report, and change one feature in a controlled experiment. Keep your work locally; no name or submission is required.
 
-Prepare Python 3.10–3.11 and the environment before class. The tested setup is Python 3.10.12 with Evidently 0.7.23, pandas 2.2.3 and NumPy 2.2.6. Later Python versions and other operating systems have not been executed here. Use a separate environment from Session 6's saved model.
+The synthetic CSVs are exact copies of Lab 2. They have no labels or model predictions. Only `message_length` and `has_url` enter the report. No classifier, training, live API, Docker or AWS is needed.
+
+## Prepare before class
+
+Use Python 3.10–3.11 with this lab's requirements in a separate environment from the saved classifier. The retained reports were built with Evidently 0.7.23, pandas 2.2.3 and NumPy 2.2.6.
 
 Windows PowerShell, from the `lab3/` folder:
 
 ```powershell
 py -3.10 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe exercise.py
 .\.venv\Scripts\python.exe run_report.py
 ```
 
@@ -17,18 +22,19 @@ macOS/Linux, from the `lab3/` folder:
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python exercise.py
 .venv/bin/python run_report.py
 ```
 
-You can instead open [monitoring_report.ipynb](lab3/monitoring_report.ipynb) in your existing notebook editor, select this environment's Python kernel and run its short cells in order. Keep the notebook working directory in this lab folder. The complete companion script produces the same files.
+Alternatively, open [monitoring_report.ipynb](lab3/monitoring_report.ipynb), select the lab environment's kernel and work from this directory. Both routes use [exercise.py](lab3/exercise.py) for the two lines you complete.
 
-1. **Load and inspect — 5 minutes.** Open the two files in [data/](lab3/data/). Run the loading cells. `message_length` counts characters, including stored spaces and punctuation. `has_url` is categorical `yes`/`no`, using the same lowercased substring check as Lab 2: `http://`, `https://` or `www.`. It is approximate and is not a spam label.
-2. **Generate — 10 minutes.** Run the supplied report code. Open [output/monitoring_report.html](lab3/output/monitoring_report.html) in a browser. Expand the `has_url` row using its left arrow. Read the current/reference legend and compare the bars over `yes`. The code passes current first and reference second; only the two derived features enter Evidently.
-3. **Interpret — 7 minutes.** Complete [WORKSHEET.md](lab3/WORKSHEET.md). Explain one observed change using a count or chart. A tool warning describes changed feature distributions; it does not measure accuracy.
-4. **Next evidence — 3 minutes.** Suggest what to inspect next and what matching predictions and reliable labels would add. Share one sentence with the class.
+## Your technical investigation
 
-Submit your worksheet and the generated or inspected HTML report. A short evidence-based answer is sufficient. Keep raw messages out of production monitoring logs; these public classroom examples are synthetic.
+1. **Inspect and calculate — 5 minutes.** Inspect the feature columns. In `compare_url_share()` in exercise.py, complete the current URL-like percentage and current minus reference in percentage points. Hint: use `current["has_url"].eq("yes").mean()` and multiply by 100. Run exercise.py. Check the result against Lab 2.
+2. **Generate and read — 10 minutes.** Run run_report.py or the notebook report cell. Open [output/monitoring_report.html](lab3/output/monitoring_report.html), expand `has_url`, and check its `yes` counts against your calculation. Current is the first dataset passed to Evidently; reference is second. Both feature columns have explicit numerical/categorical types.
+3. **Run one controlled experiment — 7 minutes.** Predict what happens if only the current `has_url` feature is set to `no` for every row. Run `python exercise.py --experiment` using the lab Python. Inspect `output/experiment/monitoring_report.html` and `output/experiment/FEATURE_SUMMARY.md`. The code copies the current feature frame, changes only this column, and saves separately. Compare the URL chart and length summary with the baseline. The CSVs and baseline report are preserved. This is a feature-only experiment; we did not edit real messages or evaluate the classifier.
+4. **Explain — 3 minutes.** Use [WORKSHEET.md](lab3/WORKSHEET.md) for a short self-check. Explain why neither the original report nor the experiment establishes model quality.
 
-If setup takes more than a few minutes, use the prepared [HTML](lab3/output/monitoring_report.html), [chart](lab3/output/url_distribution.png) and [calculated summary](lab3/output/FEATURE_SUMMARY.md). Complete the same questions and mark the report as “prepared report inspected.” There is no need to debug installation during the lab.
+`message_length` counts stored characters, including spaces. `has_url` is `yes`/`no`, based on a case-insensitive substring check for `http://`, `https://` or `www.`. It is approximate and is not a spam label.
 
-See [TROUBLESHOOTING.md](lab3/TROUBLESHOOTING.md). The provided helper [monitoring.py](lab3/monitoring.py) contains the short feature and report implementation; there is no Python completion exercise in this lab.
+If installation fails, inspect the prepared [HTML](lab3/output/monitoring_report.html) and [feature summary](lab3/output/FEATURE_SUMMARY.md), calculate the same percentages manually and predict the experiment: current URL share becomes 0%, while current lengths remain unchanged. An experiment report is available only after running that command. See [TROUBLESHOOTING.md](lab3/TROUBLESHOOTING.md).

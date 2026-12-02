@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1141.44" height="297.6" viewBox="0 0 856.08 223.2" role="img">
+<title>Two batches become a monitoring report</title>
+<!-- Generated from the same JSON as the native PowerPoint diagram. -->
+<rect x="0" y="25.2" width="261.36" height="172.8" fill="#F5F6F7" stroke="#D5DDD6" stroke-width="1"/>
+<text x="130.68" y="105.1" font-family="Aptos,Arial,sans-serif" font-size="26" font-weight="bold" fill="#24292D" text-anchor="middle">
+<tspan x="130.68" dy="0">Reference SMS</tspan>
+<tspan x="130.68" dy="28.6">+ Current SMS</tspan>
+</text>
+<line x1="266.4" y1="111.6" x2="286.32" y2="111.6" stroke="#196B24" stroke-width="1.8"/>
+<polygon points="292.32,111.6 285.32,108.1 285.32,115.1" fill="#196B24"/>
+<rect x="297.36" y="25.2" width="261.36" height="172.8" fill="#F5F6F7" stroke="#D5DDD6" stroke-width="1"/>
+<text x="428.04" y="105.1" font-family="Aptos,Arial,sans-serif" font-size="26" font-weight="bold" fill="#24292D" text-anchor="middle">
+<tspan x="428.04" dy="0">Two familiar</tspan>
+<tspan x="428.04" dy="28.6">features</tspan>
+</text>
+<line x1="563.76" y1="111.6" x2="583.68" y2="111.6" stroke="#196B24" stroke-width="1.8"/>
+<polygon points="589.68,111.6 582.68,108.1 582.68,115.1" fill="#196B24"/>
+<rect x="594.72" y="25.2" width="261.36" height="172.8" fill="#F1F7F2" stroke="#D5DDD6" stroke-width="1"/>
+<text x="725.4" y="105.1" font-family="Aptos,Arial,sans-serif" font-size="26" font-weight="bold" fill="#196B24" text-anchor="middle">
+<tspan x="725.4" dy="0">Evidently</tspan>
+<tspan x="725.4" dy="28.6">HTML report</tspan>
+</text>
+</svg>

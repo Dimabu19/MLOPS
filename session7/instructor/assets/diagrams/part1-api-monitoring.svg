@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1141.44" height="122.88" viewBox="0 0 856.08 92.16" role="img">
+<title>Basic SMS API monitoring</title>
+<!-- Generated from the same JSON as the native PowerPoint diagram. -->
+<rect x="0" y="6.48" width="230.4" height="79.2" fill="#F1F7F2" stroke="#196B24" stroke-width="1"/>
+<rect x="312.84" y="6.48" width="230.4" height="79.2" fill="#F1F7F2" stroke="#196B24" stroke-width="1"/>
+<rect x="625.68" y="6.48" width="230.4" height="79.2" fill="#F1F7F2" stroke="#196B24" stroke-width="1"/>
+<line x1="237.6" y1="46.08" x2="299.64" y2="46.08" stroke="#196B24" stroke-width="1.8"/>
+<polygon points="305.64,46.08 298.64,42.58 298.64,49.58" fill="#196B24"/>
+<line x1="550.44" y1="46.08" x2="612.48" y2="46.08" stroke="#196B24" stroke-width="1.8"/>
+<polygon points="618.48,46.08 611.48,42.58 611.48,49.58" fill="#196B24"/>
+<text x="115.2" y="54.48" font-family="Aptos,Arial,sans-serif" font-size="28" font-weight="normal" fill="#24292D" text-anchor="middle">
+<tspan x="115.2" dy="0">Request</tspan>
+</text>
+<text x="428.04" y="54.48" font-family="Aptos,Arial,sans-serif" font-size="28" font-weight="normal" fill="#24292D" text-anchor="middle">
+<tspan x="428.04" dy="0">SMS API</tspan>
+</text>
+<text x="740.88" y="54.48" font-family="Aptos,Arial,sans-serif" font-size="28" font-weight="normal" fill="#24292D" text-anchor="middle">
+<tspan x="740.88" dy="0">Response</tspan>
+</text>
+</svg>

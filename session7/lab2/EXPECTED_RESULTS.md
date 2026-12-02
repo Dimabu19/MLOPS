@@ -10,6 +10,7 @@ If Python is unavailable, inspect one original message from each CSV, compare th
 | Average message length, characters | 25.4 | 109.0 |
 | URL-like messages, count | 2 | 8 |
 | URL-like messages, % | 20.0 | 80.0 |
+| Messages at least 100 characters, % | 0.0 | 80.0 |
 
 Lengths include spaces and punctuation. URL-like means a case-insensitive substring match for `http://`, `https://` or `www.`. It is an approximate input descriptor.
 

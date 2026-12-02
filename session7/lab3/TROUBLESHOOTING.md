@@ -11,3 +11,5 @@
 | Installation/browser fails | Open output/FEATURE_SUMMARY.md and output/url_distribution.png, then answer the same questions. |
 
 Setup belongs before class. After a few minutes of trouble, move to the prepared report rather than spending the exercise on installation.
+
+For unfinished calculations, replace each `None` in exercise.py. Rerun the notebook reload cell after saving. `null` means unfinished, not `False`. Keep your notes locally; no submission is required.
