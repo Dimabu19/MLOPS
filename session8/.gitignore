@@ -1,0 +1,12 @@
+.venv*/
+.work/
+__pycache__/
+.pytest_cache/
+*.py[co]
+.DS_Store
+*.env
+.env
+app/bundle/
+mlruns/
+mlartifacts/
+mlflow.db

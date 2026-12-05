@@ -1,0 +1,33 @@
+{
+  "experiment": "session8_sms",
+  "backend": "local SQLite",
+  "runs": [
+    {
+      "candidate": "alpha-1.0",
+      "status": "FINISHED",
+      "run_id": "dc01f0a6fd584dd1a4ca5aab200f5aa5",
+      "metrics": {
+        "spam_precision": 1.0,
+        "spam_recall": 0.7083
+      }
+    },
+    {
+      "candidate": "alpha-0.5",
+      "status": "FINISHED",
+      "run_id": "c71c91cf0b50401094101aa7d8e69a04",
+      "metrics": {
+        "spam_precision": 0.987,
+        "spam_recall": 0.7917
+      }
+    },
+    {
+      "candidate": "alpha-0.1",
+      "status": "FINISHED",
+      "run_id": "b5a863316f83483d8db10743c958a582",
+      "metrics": {
+        "spam_precision": 0.978,
+        "spam_recall": 0.9271
+      }
+    }
+  ]
+}

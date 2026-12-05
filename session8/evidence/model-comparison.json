@@ -1,0 +1,34 @@
+{
+  "candidates": [
+    {
+      "alpha": 1.0,
+      "precision": 1.0,
+      "recall": 0.7083
+    },
+    {
+      "alpha": 0.5,
+      "precision": 0.987,
+      "recall": 0.7917
+    },
+    {
+      "alpha": 0.1,
+      "precision": 0.978,
+      "recall": 0.9271
+    }
+  ],
+  "raw_rows": 5574,
+  "releases": [
+    {
+      "alpha": 1.0,
+      "model_sha256": "b04000c03435b4b047ebdda66881dfe642df1aca05ab555e8fcda38d3e35b192",
+      "model_version": "v1"
+    },
+    {
+      "alpha": 0.1,
+      "model_sha256": "0fd311af2c48452cc8f7759b25ab12d730d6e03754a55c9f1d1ffaddf4ba5a1b",
+      "model_version": "v2"
+    }
+  ],
+  "selection": "Baseline v1; v2 maximizes validation spam recall among challengers with spam precision >= 0.90. Ties use precision, then training order.",
+  "unique_rows": 5159
+}

@@ -1,0 +1,19 @@
+Serving v1 over local HTTP
+Staged v1: b04000c03435b4b047ebdda66881dfe642df1aca05ab555e8fcda38d3e35b192
+health=200 version=v1 model_sha256=b04000c03435b4b047ebdda66881dfe642df1aca05ab555e8fcda38d3e35b192 source=local-worktree
+synthetic ham=200 label=ham
+synthetic spam=200 label=spam
+blank message=422
+Serving v2 over local HTTP
+Staged v2: 0fd311af2c48452cc8f7759b25ab12d730d6e03754a55c9f1d1ffaddf4ba5a1b
+health=200 version=v2 model_sha256=0fd311af2c48452cc8f7759b25ab12d730d6e03754a55c9f1d1ffaddf4ba5a1b source=local-worktree
+synthetic ham=200 label=ham
+synthetic spam=200 label=spam
+blank message=422
+Serving v1 over local HTTP
+Staged v1: b04000c03435b4b047ebdda66881dfe642df1aca05ab555e8fcda38d3e35b192
+health=200 version=v1 model_sha256=b04000c03435b4b047ebdda66881dfe642df1aca05ab555e8fcda38d3e35b192 source=local-worktree
+synthetic ham=200 label=ham
+synthetic spam=200 label=spam
+blank message=422
+Verified v1 → v2 → v1. The selected local bundle is v1.
