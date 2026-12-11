@@ -12,7 +12,7 @@ APP = Path(__file__).resolve().parents[1] / "app"
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("version", choices=("v1", "v2"))
+    parser.add_argument("version", choices=("v1", "v2", "v3"))
     args = parser.parse_args()
     source = APP / "approved" / args.version
     manifest_bytes = (source / "manifest.json").read_bytes()
@@ -21,6 +21,8 @@ def main():
     if (manifest["model_version"] != args.version or
             hashlib.sha256(data).hexdigest() != manifest["model_sha256"]):
         raise SystemExit("Release receipt and trusted model do not match")
+    if args.version == "v3" and manifest.get("promotion_passed") is not True:
+        raise SystemExit("The v3 receipt must record a passed promotion gate")
     bundle = APP / "bundle"
     bundle.mkdir(exist_ok=True)
     with (bundle / ".stage.lock").open("a") as lock, tempfile.TemporaryDirectory(dir=bundle) as temp:

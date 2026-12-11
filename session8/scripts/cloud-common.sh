@@ -2,7 +2,7 @@
 # Sourced by scripts running from the MLOPS root.
 foundation_output() { terraform -chdir=session8/terraform/bootstrap output -raw "$1"; }
 check_release() {
-  [[ ${1:-} =~ ^v[12]$ ]] || { echo 'Select v1 or v2.' >&2; return 2; }
+  [[ ${1:-} =~ ^v[1-3]$ ]] || { echo 'Select v1, v2 or v3.' >&2; return 2; }
 }
 require_committed_source() {
   local status

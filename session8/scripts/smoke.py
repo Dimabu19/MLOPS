@@ -28,7 +28,7 @@ def check(ok, message):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("url")
-    parser.add_argument("--version", choices=("v1", "v2"), required=True)
+    parser.add_argument("--version", choices=("v1", "v2", "v3"), required=True)
     parser.add_argument("--source-revision", help="Verify the image build revision as well")
     args = parser.parse_args()
     trusted = json.loads((SESSION / "app/approved" / args.version / "manifest.json").read_text())

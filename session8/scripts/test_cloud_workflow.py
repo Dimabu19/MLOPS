@@ -34,7 +34,7 @@ class WorkflowTests(unittest.TestCase):
                         "commit", "-qm", "local fixture"], cwd=self.root, check=True)
         binaries = self.root / "bin"
         binaries.mkdir()
-        (binaries / "python").symlink_to(sys.executable)
+        (binaries / "python3").symlink_to(sys.executable)
         self.env = dict(os.environ, PATH=f"{binaries}:{os.environ['PATH']}", CALLS=str(self.root / "calls"))
         self.stub("terraform", """
 printf 'terraform %s\\n' "$*" >> "$CALLS"

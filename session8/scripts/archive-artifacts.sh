@@ -1,11 +1,15 @@
 #!/usr/bin/env bash
-# Cloud write: publish only the pinned course corpus and approved local bundle.
+# Cloud write: archive an approved bundle and its checksummed training dataset.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 # shellcheck source=session8/scripts/cloud-common.sh
 source session8/scripts/cloud-common.sh
 version=${1:-}
 check_release "$version"
+dataset=session8/references/sms/SMSSpamCollection
+if [[ $version == v3 ]]; then
+  dataset=${2:?Usage: archive-artifacts.sh v3 training.csv}
+fi
 require_committed_source
 revision=$(git rev-parse HEAD)
 account=$(foundation_output aws_account_id)
@@ -13,13 +17,12 @@ region=$(foundation_output aws_region)
 export AWS_REGION="$region"
 check_account "$account"
 bucket=$(foundation_output bucket_name)
-dataset=session8/references/sms/SMSSpamCollection
 bundle="session8/app/approved/$version"
 manifest="$bundle/manifest.json"
 # approve.py checks the trusted release receipt, model and manifest before staging.
 exec 9<session8/app
 flock -x 9
-python session8/scripts/approve.py "$version" >&2
+python3 session8/scripts/approve.py "$version" >&2
 flock -u 9
 sha_file() { sha256sum "$1" | cut -d' ' -f1; }
 data_sha=$(sha_file "$dataset")
@@ -36,7 +39,7 @@ upload() {
 }
 # Each object is complete in itself. A retry can add new S3 versions. The final
 # receipt is written last and binds these exact three versions together.
-data_record=$(upload "$dataset" "datasets/$data_sha/SMSSpamCollection")
+data_record=$(upload "$dataset" "datasets/$data_sha/$(basename -- "$dataset")")
 model_record=$(upload "$bundle/model.joblib" "models/$version/$model_sha/model.joblib")
 manifest_record=$(upload "$manifest" "models/$version/$model_sha/manifest.json")
 receipt=$(mktemp)
