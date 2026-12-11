@@ -1,0 +1,63 @@
+{
+  "dataset_sha256": "7e6950afbfb686fecd3abd80a8c7879019ffa0e5768e5d3d453cf541ed1dcff7",
+  "dataset_source": {
+    "dataset": "https://github.com/reportsmishing/Smishing-Dataset-IMC25/blob/a6175560b57387199871e51fbef6bc523d2516b4/dataset/final_dataset_output.csv",
+    "license": "CC BY 4.0",
+    "sha256": "1bbd1e9e82c3ea023112207b80da268a5c4a07d2353c2b0898360ab037fa9a64"
+  },
+  "legacy_dataset_sha256": "7d039a24a6083ed9ef0f806ebad56bbb976e3aeb8de05669173bfdc4996c239d",
+  "model_sha256": "4f3dc86a1026ced6405b8c5b5c6b09be9c4fcf4e2ae0fab7f815bb61fe291e8d",
+  "model_version": "v3",
+  "promotion_holdout": {
+    "combined": {
+      "confusion_matrix": [
+        [
+          670,
+          8
+        ],
+        [
+          16,
+          192
+        ]
+      ],
+      "messages": 886,
+      "spam_precision": 0.96,
+      "spam_recall": 0.9230769230769231
+    },
+    "legacy": {
+      "confusion_matrix": [
+        [
+          670,
+          8
+        ],
+        [
+          14,
+          74
+        ]
+      ],
+      "messages": 766,
+      "spam_precision": 0.9024390243902439,
+      "spam_recall": 0.8409090909090909
+    },
+    "recent_by_category": {
+      "banking": {
+        "caught": 84,
+        "messages": 85
+      },
+      "delivery": {
+        "caught": 13,
+        "messages": 14
+      },
+      "government": {
+        "caught": 15,
+        "messages": 15
+      },
+      "telecom": {
+        "caught": 6,
+        "messages": 6
+      }
+    },
+    "recent_spam_recall": 0.9833333333333333
+  },
+  "promotion_passed": true
+}

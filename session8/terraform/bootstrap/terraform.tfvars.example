@@ -1,6 +1,3 @@
-# Replace with the approved account and Region before any connected operation.
-aws_account_id = "123456789012"
+aws_account_id = "295257193777"
 aws_region     = "us-east-1"
-project        = "mlops-s8"
-# Optional for GitHub publication. Check the exact subject in your repository.
-# github_oidc_subject = "repo:OWNER/REPOSITORY:ref:refs/heads/main"
+project        = "mlops-s8-demo"

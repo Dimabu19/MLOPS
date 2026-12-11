@@ -11,7 +11,7 @@ Compare an earlier and a later batch of synthetic SMS messages and describe what
 2. Generate an Evidently report. Open `session8/.work/drift/monitoring_report.html` in a browser and identify the feature flagged for drift. For offline review, open the [saved report](../references/drift/monitoring_report.html) and [aggregate results](../evidence/drift-summary.json).
 
    ```bash
-   python session8/scripts/drift.py
+   python3 session8/scripts/drift.py
    ```
 
 3. Write down which window you would sample, how you would match verified labels to predictions, and which metrics you would compare before promoting a new model. The supplied windows contain inputs only, so model performance is unknown.

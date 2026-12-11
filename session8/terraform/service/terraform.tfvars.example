@@ -1,3 +1,1 @@
-# Replace this TEST-NET placeholder with the instructor's current public /32.
-instructor_cidr = "203.0.113.42/32"
-# rollout.sh records the chosen ECR digest in release.auto.tfvars.json.
+instructor_cidr = "87.70.4.25/32"

@@ -12,8 +12,8 @@ Use validation metrics and a release manifest to explain how an SMS model was se
 
    ```bash
    mkdir -p session8/.work
-   (cd session8/.work && python ../scripts/train.py --mlflow)
-   python -m json.tool session8/.work/comparison.json
+   (cd session8/.work && python3 ../scripts/train.py --mlflow)
+   python3 -m json.tool session8/.work/comparison.json
    ```
 
    Rank the challengers that reach the lab’s 0.90 precision floor by recall. Record the selected alpha and how its recall compares with the baseline. For offline review, use the [candidate comparison](../evidence/model-comparison.json) and the [MLflow runs](../evidence/mlflow-runs.json).

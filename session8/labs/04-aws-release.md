@@ -56,12 +56,12 @@ Use a committed Git checkout and a dedicated lab account where you have permissi
    revision=$(git rev-parse HEAD)
    bash session8/scripts/rollout.sh "$v1_digest"
    api=$(terraform -chdir="$svc" output -raw api_url)
-   python session8/scripts/smoke.py "$api" --version v1 --source-revision "$revision"
+   python3 session8/scripts/smoke.py "$api" --version v1 --source-revision "$revision"
    bash session8/scripts/observe.sh
    bash session8/scripts/rollout.sh "$v2_digest"
-   python session8/scripts/smoke.py "$api" --version v2 --source-revision "$revision"
+   python3 session8/scripts/smoke.py "$api" --version v2 --source-revision "$revision"
    bash session8/scripts/rollout.sh "$v1_digest"
-   python session8/scripts/smoke.py "$api" --version v1 --source-revision "$revision"
+   python3 session8/scripts/smoke.py "$api" --version v1 --source-revision "$revision"
    ```
 
 4. When finished, use the two original state files to remove the dedicated lab resources. The script destroys the service before the storage and removes the lab’s S3 object versions and ECR images. Review each destroy plan and verify the lab resources are gone from the account.

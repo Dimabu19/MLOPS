@@ -5,14 +5,14 @@ Track two approved SMS models through an upgrade and a rollback. Use the `/versi
 1. Stage the v1 bundle and run the FastAPI tests. Read one test for each of these behaviors: release identity, prediction, and invalid input.
 
    ```bash
-   python session8/scripts/approve.py v1
-   python -m pytest -q session8/app
+   python3 session8/scripts/approve.py v1
+   python3 -m pytest -q session8/app
    ```
 
 2. Start the local HTTP exercise. It serves v1, replaces it with v2, and restores v1. At each step it checks `/health` and `/version`, sends two synthetic predictions, and sends a blank message.
 
    ```bash
-   python session8/scripts/rehearse.py
+   python3 session8/scripts/rehearse.py
    ```
 
    Record the release and model checksum at each step, the two predicted labels, and the blank request’s HTTP status. Verify that the restored model checksum matches the first response. For offline review, use the [HTTP transcript](../evidence/local-http.txt).
